@@ -34,6 +34,7 @@ in
     ./md-preview.nix
     ./niri.nix
     ./quickshell.nix
+    ./video-edit.nix
   ];
 
   options.jaren.home.extraPackages = lib.mkOption {

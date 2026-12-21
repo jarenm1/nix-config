@@ -29,6 +29,102 @@
   programs.atuin = {
     enable = true;
     enableNushellIntegration = false;
+    forceOverwriteSettings = true;
+
+    themes."gruber-darker" = {
+      theme.name = "Gruber Darker";
+      colors = {
+        AlertInfo = "#42dc00";
+        AlertWarn = "#ffdb00";
+        AlertError = "#ff3851";
+        Annotation = "#95a99f";
+        Base = "#e4e4e4";
+        Guidance = "#92a7cb";
+        Important = "#ffdb00";
+        Title = "#f5f5f5";
+      };
+    };
+
+    settings = {
+      # NixOS-managed package; disable update pings and cloud sync unless logged in
+      update_check = false;
+      auto_sync = false;
+      dialect = "us";
+      timezone = "local";
+
+      # Keep default keybinds & Enter-to-run behavior
+      enter_accept = true;
+
+      # Fuzzy search; global on Ctrl-R, directory-scoped on Up arrow
+      search_mode = "fuzzy";
+      filter_mode = "global";
+      filter_mode_shell_up_key_binding = "directory";
+      workspaces = true;
+      command_chaining = true;
+
+      # Compact inline UI suited to Ghostty's 16pt / +30% cell height
+      style = "compact";
+      inline_height = 20;
+      show_help = false;
+      show_preview = true;
+      max_preview_height = 4;
+
+      # Keep history clean & safe
+      secrets_filter = true;
+      strip_trailing_whitespace = true;
+      history_filter = [
+        "^ls$"
+        "^eza$"
+        "^cd$"
+        "^pwd$"
+        "^clear$"
+        "^exit$"
+      ];
+
+      theme.name = "gruber-darker";
+
+      ui = {
+        syntax_highlight = true;
+      };
+
+      search = {
+        filters = [
+          "global"
+          "host"
+          "session"
+          "workspace"
+          "directory"
+        ];
+        shells = "auto";
+      };
+
+      stats = {
+        common_subcommands = [
+          "aws"
+          "cargo"
+          "docker"
+          "dune"
+          "gh"
+          "git"
+          "jj"
+          "just"
+          "nix"
+          "nixos-rebuild"
+          "opam"
+          "systemctl"
+          "uv"
+        ];
+        common_prefix = [ "sudo" ];
+        ignored_commands = [
+          "cd"
+          "clear"
+          "exit"
+          "eza"
+          "ls"
+          "z"
+        ];
+      };
+    };
   };
 
   programs.starship = {

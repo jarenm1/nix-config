@@ -17,15 +17,12 @@ let
       '';
     };
 
-  discordBasePackage =
-    if pkgs ? master && pkgs.master ? discord then pkgs.master.discord
-    else if pkgs ? master && builtins.hasAttr "discord-canary" pkgs.master then pkgs.master."discord-canary"
-    else pkgs.discord-canary;
-  discordExecutable = if pkgs ? master && pkgs.master ? discord then "Discord" else "DiscordCanary";
-
+  # Discord 1.0.168 from the nixpkgs-discord input (flake.nix). The 1.0.171 patch path did not launch.
+  discordPinned = (import inputs.nixpkgs-discord { inherit (pkgs.stdenv.hostPlatform) system; config.allowUnfree = true; }).discord;
+  discordExecutable = "Discord";
   discordWayland = mkElectronWaylandPackage {
     name = "discord-wayland";
-    package = discordBasePackage;
+    package = discordPinned;
     executable = discordExecutable;
   };
   vesktopWayland = mkElectronWaylandPackage {
@@ -58,6 +55,7 @@ in
     pkgs.hyprshot
     pkgs.grim
     pkgs.kdePackages.dolphin
+    pkgs.remmina
     pkgs.gh
     pkgs.gitkraken
     pkgs.awscli2
@@ -103,11 +101,13 @@ in
     pkgs.obs-studio
     masterCodex
     (pkgs.codex-acp.override { codex = masterCodex; })
+    pkgs.antigravity-acp
     pkgs.piper
     pkgs.pavucontrol
     pkgs.v4l-utils
     pkgs.guvcview
     pkgs.master.ani-cli
+    pkgs.mpv
     discordWayland
     pkgs.eza
     pkgs.yazi

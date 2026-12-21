@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
+    # Discord 1.0.168. Current nixpkgs ships 1.0.171, whose Nix layout fails to find discord_utils and discord_desktop_core (black window).
+    nixpkgs-discord.url = "github:NixOS/nixpkgs/696ee06af2f89383208bc455c165ed59f45ea9a9";
 
     home-manager = {
       url = "github:nix-community/home-manager";

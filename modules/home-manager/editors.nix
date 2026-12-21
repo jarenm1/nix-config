@@ -5,6 +5,11 @@
     package = pkgs.zed-editor;
   };
 
+  programs.vscode = {
+    enable = true;
+    package = pkgs.vscode;
+  };
+
   programs.helix = {
     enable = true;
     settings = {

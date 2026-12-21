@@ -25,11 +25,12 @@
 , webkitgtk_4_1
 , fontconfig
 , freetype
+, glib-networking
 }:
 
 let
   pname = "tern";
-  version = "0.9.18";
+  version = "0.9.51";
 
   libPath = lib.makeLibraryPath [
     stdenv.cc.cc.lib
@@ -56,8 +57,8 @@ stdenv.mkDerivation {
   # Stencil builds are behind login, so the tarball is taken from the local store.
   src = requireFile {
     name = "Tern-${version}-linux-x86_64.tar.gz";
-    url = "https://build.stencil.so/d/tern/20261104-230819-e498b49/Tern-${version}-linux-x86_64.tar.gz";
-    hash = "sha256-In2LyiXCv8Yc/dSP+XANy9qoaA+d1d9aZ3mGGOYnANs=";
+    url = "https://build.stencil.so/d/tern/20261210-080428-171dcb3/Tern-${version}-linux-x86_64.tar.gz";
+    hash = "sha256-cCPEsyzU0HRz3AnBZkigoYulBzdtJEcPKBGTvILfnXE=";
     message = ''
       Download Tern-${version}-linux-x86_64.tar.gz from the URL above (Stencil login required), then run:
         nix-store --add-fixed sha256 Tern-${version}-linux-x86_64.tar.gz
@@ -138,6 +139,7 @@ for start in [m.start() for m in re.finditer(b'\x89PNG\r\n\x1a\n', data)]:
   postFixup = ''
     wrapProgram $out/bin/tern \
       --prefix PATH : ${lib.makeBinPath [ glib bashInteractive nushell coreutils ]} \
+      --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules \
       --suffix PATH : "/etc/profiles/per-user/current/bin:/run/current-system/sw/bin:/run/wrappers/bin"
   '';
   meta = {
