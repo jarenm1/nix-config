@@ -30,6 +30,10 @@
       url = "github:can1357/oh-my-pi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tern-github = {
+      url = "github:semihalev/tern-github/cc72d36bbe31e2c7bd6090d648a384de6894144b";
+      flake = false;
+    };
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";

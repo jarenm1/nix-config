@@ -122,4 +122,10 @@ in
     inputs.rose-pine-hyprcursor.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.canvas-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
   ] ++ cfg.extraPackages;
+
+  xdg.configFile."tern/plugins/github".source = pkgs.applyPatches {
+    name = "tern-github-pr-links";
+    src = "${inputs.tern-github}/plugin";
+    patches = [ ../../pkgs/tern-github-pr-links.patch ];
+  };
 }
